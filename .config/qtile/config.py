@@ -79,11 +79,11 @@ keys = [
         # Lock Screen
         ([mod], "x", lazy.spawn("betterlockscreen -l")),
         # Menu
-        ([mod], "m", lazy.spawn("rofi -show drun")),
+        ([mod], "space", lazy.spawn("rofi -show drun")),
         # Window Nav
         ([mod, "shift"], "m", lazy.spawn("rofi -show")),
         # Browser
-        ([mod], "b", lazy.spawn("librewolf")),
+        ([mod], "b", lazy.spawn("zen")),
         # File Explorer
         ([mod], "e", lazy.spawn("thunar")),
         # Terminal
@@ -111,7 +111,12 @@ keys = [
         # Volume
         (
             [mod],
-            "o",
+            "m",
+            lazy.spawn("pactl set-sink-mute @DEFAULT_SINK@ toggle"),
+        ),
+        (
+            [mod],
+            "XF86AudioLowerVolume",
             lazy.spawn("pactl set-sink-volume @DEFAULT_SINK@ -5%"),
         ),
         (
@@ -132,7 +137,7 @@ groups = [
         "2",
         label="き",
         layout="max",
-        matches=[Match(wm_class=re.compile(r"^(firefox|librewolf)$"))],
+        matches=[Match(wm_class=re.compile(r"^(librewolf|zen)$"))],
     ),
     Group("3", label="い", layout="max"),
     Group("4", label="う", layout="max"),
@@ -291,7 +296,11 @@ def init_widgets():
     return [
         widget.Spacer(length=10),
         widget.CurrentLayoutIcon(
-            **decor_left_img, scale=0.51, foreground=colors["black"], use_mask=True
+            **decor_left_img,
+            custom_icon_paths=[os.path.expanduser("~/.config/qtile/icons/")],
+            scale=0.57,
+            foreground=colors["black"],
+            use_mask=True,
         ),
         widget.CurrentLayout(
             **decor_left_widget,
@@ -534,7 +543,9 @@ wmname = "LG3D"
 @qtile_extras.hook.subscribe.volume_change
 @qtile_extras.hook.subscribe.volume_mute_change
 def vol_change(volume, muted):
-    base_path = "/home/esz/.config/qtile/assets"
+
+    user = os.getlogin()
+    base_path = f"/home/{user}/.config/qtile/assets"
     icon_path = None
 
     if not muted:
@@ -561,6 +572,7 @@ def autostart():
 
 @hook.subscribe.startup
 def run_every_startup():
+
     nmcli = "nmcli device status | awk '{print$2}'  | sed -n '2p'"
     command = subprocess.run(
         nmcli,
