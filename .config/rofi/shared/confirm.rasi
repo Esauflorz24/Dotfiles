@@ -1,22 +1,12 @@
-/**
- *
- * Author : Aditya Shakya (adi1090x)
- * Github : @adi1090x
- * 
- * Rofi Theme File
- * Rofi Version: 1.7.3
- **/
-
-/*****----- Configuration -----*****/
 configuration {
     show-icons:                 false;
 }
 
-/*****----- Global Properties -----*****/
-@import                          "colors.rasi"
-@import                          "fonts.rasi"
+*{
+    font:   "Monocraft 12";
+}
 
-/*****----- Main Window -----*****/
+@import                          "colors.rasi"
 window {
     location:                    center;
     anchor:                      center;
@@ -27,15 +17,13 @@ window {
     background-color:            @background;
 }
 
-/*****----- Main Box -----*****/
 mainbox {
-    spacing:                     30px;
-    padding:                     30px;
+    spacing:                     10px;
+    padding:                     10px;
     background-color:            transparent;
     children:                    [ "message", "listview" ];
 }
 
-/*****----- Message -----*****/
 message {
     margin:                      0px;
     padding:                     20px;
@@ -48,12 +36,11 @@ textbox {
     text-color:                  inherit;
     vertical-align:              0.5;
     horizontal-align:            0.5;
-    placeholder-color:           @foreground;
+    placeholder-color:           white;
     blink:                       true;
     markup:                      true;
 }
 
-/*****----- Listview -----*****/
 listview {
     columns:                     2;
     lines:                       1;
@@ -65,29 +52,28 @@ listview {
     fixed-height:                true;
     fixed-columns:               true;
     
-    spacing:                     30px;
+    spacing:                     10px;
     background-color:            transparent;
-    text-color:                  @foreground;
+    text-color:                  white;
     cursor:                      "default";
 }
 
-/*****----- Elements -----*****/
 element {
     padding:                     60px 10px;
     border-radius:               7px;
-    background-color:            @background-alt;
-    text-color:                  @foreground;
+    background-color:            #2a2a2a;
+    text-color:                  white;
     cursor:                      pointer;
 }
 element-text {
     font:                        "FiraCode Nerd Font Bold 48";
     background-color:            transparent;
-    text-color:                  inherit;
+    text-color:                  white;
     cursor:                      inherit;
     vertical-align:              0.5;
     horizontal-align:            0.5;
 }
 element selected.normal {
-    background-color:            var(selected);
-    text-color:                  var(background);
+    background-color:            #171717;
+    text-color:                  white;
 }

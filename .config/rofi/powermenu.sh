@@ -6,7 +6,6 @@ theme='theme'
 
 # CMDs
 uptime="$(uptime -p | sed -e 's/up //g')"
-host=$(cat /etc/hostname)
 
 # Options
 shutdown=''
@@ -22,6 +21,7 @@ rofi_cmd() {
         -p "Goodbye ${USER}" \
         -mesg "Uptime: $uptime" \
         -theme "${dir}"/${theme}.rasi
+
 }
 
 # Confirmation CMD
@@ -30,6 +30,7 @@ confirm_cmd() {
         -p 'Confirmation' \
         -mesg 'Are you Sure?' \
         -theme "${dir}"/shared/confirm.rasi
+
 }
 
 # Ask for confirmation
@@ -40,6 +41,7 @@ confirm_exit() {
 # Pass variables to rofi dmenu
 run_rofi() {
     echo -e "$shutdown\n$reboot\n$logout\n$lock" | rofi_cmd
+
 }
 
 # Execute Command
@@ -64,6 +66,7 @@ run_cmd() {
 
 # Actions
 chosen="$(run_rofi)"
+[[ -z "$chosen" ]] && exit 0
 case ${chosen} in
 "$shutdown")
     run_cmd --shutdown
@@ -77,9 +80,6 @@ case ${chosen} in
     elif [[ -x '/usr/bin/i3lock' ]]; then
         i3lock
     fi
-    ;;
-"$suspend")
-    run_cmd --suspend
     ;;
 "$logout")
     run_cmd --logout
